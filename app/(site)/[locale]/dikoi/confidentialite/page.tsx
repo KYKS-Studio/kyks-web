@@ -26,7 +26,7 @@ export default async function DikoiPrivacyPage({
 			brand="Dikoi"
 			title="Politique de confidentialité"
 			subtitle="Pas de compte, pas de publicité, pas de suivi, et ta voix n'est jamais enregistrée."
-			lastUpdated="14 décembre 2026"
+			lastUpdated="15 décembre 2026"
 		>
 			<p>
 				Dikoi est un jeu de mots édité par <strong>KYKS</strong>, SASU immatriculée au Registre du
@@ -65,6 +65,18 @@ export default async function DikoiPrivacyPage({
 					RevenueCat agit comme sous-traitant, avec des garanties pour le transfert de données hors
 					de l'Union européenne (clauses contractuelles types). Durée : tant que l'achat est actif,
 					puis selon les obligations légales.
+				</p>
+			</LegalSection>
+
+			<LegalSection heading="Les packs exclusifs">
+				<p>
+					Pour afficher les packs exclusifs, l'app télécharge leur liste depuis nos serveurs,
+					hébergés par Google Firebase (Google Ireland Ltd, région Europe). Pour recevoir les
+					cartes d'un pack payant, l'app envoie le nom du pack et l'identifiant anonyme des
+					achats ; le serveur vérifie auprès de RevenueCat que tu y as droit, puis répond. Rien
+					n'est gardé : ni l'identifiant, ni le contenu de la demande. Seuls les journaux
+					techniques de Google (adresse IP, heure, réponse) sont conservés, 30 jours au plus, pour
+					la sécurité du service. Base légale : l'exécution du contrat.
 				</p>
 			</LegalSection>
 
