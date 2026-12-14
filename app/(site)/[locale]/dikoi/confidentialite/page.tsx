@@ -30,19 +30,19 @@ export default async function DikoiPrivacyPage({
 		>
 			<p>
 				Dikoi est un jeu de mots édité par <strong>KYKS</strong>, SASU immatriculée au Registre du
-				commerce et des sociétés de Paris sous le numéro 929 633 162, 14 rue Bausset, 75015 Paris
-				(« nous »). Cette page explique quelles données le jeu utilise, conformément au Règlement
+				commerce et des sociétés de Paris sous le numéro 929 633 162, 14 rue Bausset, 75015 Paris («
+				nous »). Cette page explique quelles données le jeu utilise, conformément au Règlement
 				général sur la protection des données (RGPD).
 			</p>
 
 			<LegalSection heading="Ta voix">
 				<p>
-					Quand tu joues à la voix, le système de ton téléphone (la reconnaissance vocale d'Apple sur
-					iPhone, le service de reconnaissance de ton téléphone sur Android) transforme ce que tu lis
-					en texte. Dikoi ne reçoit que ce texte, jamais l'audio. Le texte sert à vérifier la carte en
-					cours, puis il est oublié : il n'est ni gardé, ni envoyé. La reconnaissance se fait sur le
-					téléphone quand il le permet ; sinon, elle est faite par Apple ou Google, selon leurs
-					propres règles de confidentialité. Tu peux aussi jouer au clavier, sans micro.
+					Quand tu joues à la voix, le système de ton téléphone (la reconnaissance vocale d'Apple
+					sur iPhone, le service de reconnaissance de ton téléphone sur Android) transforme ce que
+					tu lis en texte. Dikoi ne reçoit que ce texte, jamais l'audio. Le texte sert à vérifier la
+					carte en cours, puis il est oublié : il n'est ni gardé, ni envoyé. La reconnaissance se
+					fait sur le téléphone quand il le permet ; sinon, elle est faite par Apple ou Google,
+					selon leurs propres règles de confidentialité. Tu peux aussi jouer au clavier, sans micro.
 				</p>
 			</LegalSection>
 
@@ -57,9 +57,9 @@ export default async function DikoiPrivacyPage({
 
 			<LegalSection heading="Les achats">
 				<p>
-					Les packs se paient par l'App Store (Apple) ou Google Play, selon leurs conditions : nous ne
-					voyons ni ton nom, ni ton moyen de paiement. Pour savoir quels packs tu as achetés et les
-					restaurer, nous utilisons RevenueCat (RevenueCat, Inc., États-Unis), qui reçoit
+					Les packs se paient par l'App Store (Apple) ou Google Play, selon leurs conditions : nous
+					ne voyons ni ton nom, ni ton moyen de paiement. Pour savoir quels packs tu as achetés et
+					les restaurer, nous utilisons RevenueCat (RevenueCat, Inc., États-Unis), qui reçoit
 					l'historique des achats de l'app et un identifiant anonyme créé par l'app, sans lien avec
 					ton identité. Base légale : l'exécution du contrat (te donner les packs achetés).
 					RevenueCat agit comme sous-traitant, avec des garanties pour le transfert de données hors
@@ -77,8 +77,8 @@ export default async function DikoiPrivacyPage({
 
 			<LegalSection heading="Tes droits">
 				<p>
-					Tu peux nous demander l'accès, la rectification ou l'effacement des données d'achat liées à
-					ton identifiant anonyme, ou t'opposer à leur traitement, en écrivant à{" "}
+					Tu peux nous demander l'accès, la rectification ou l'effacement des données d'achat liées
+					à ton identifiant anonyme, ou t'opposer à leur traitement, en écrivant à{" "}
 					<a className={link} href={`mailto:${CONTACT_EMAIL}`}>
 						{CONTACT_EMAIL}
 					</a>

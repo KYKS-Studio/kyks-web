@@ -5,9 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 
 const CONTACT_EMAIL = "hello@kyks.io";
 
-// Médiateur de la consommation (obligatoire pour vendre aux particuliers) : à renseigner avant la
-// mise en ligne. Source du texte : docs/legal/conditions.md du dépôt KYKS-Studio/dikoi.
-const MEDIATEUR = { nom: "[à compléter]", site: "" };
+// Source du texte : docs/legal/conditions.md du dépôt KYKS-Studio/dikoi.
 
 // Dikoi n'existe qu'en français : la page reste en français pour les deux langues du site.
 export const metadata: Metadata = {
@@ -121,15 +119,9 @@ export default async function DikoiTermsPage({
 					<a className={link} href={`mailto:${CONTACT_EMAIL}`}>
 						{CONTACT_EMAIL}
 					</a>
-					. Tu peux ensuite recourir gratuitement à un médiateur de la consommation :{" "}
-					{MEDIATEUR.site ? (
-						<a className={link} href={MEDIATEUR.site} rel="noreferrer" target="_blank">
-							{MEDIATEUR.nom}
-						</a>
-					) : (
-						MEDIATEUR.nom
-					)}
-					. À défaut d'accord, les tribunaux français sont compétents.
+					{" "}: une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux
+					compétents seront ceux du ressort de Paris, sous réserve des dispositions impératives
+					applicables aux consommateurs.
 				</p>
 			</LegalSection>
 		</LegalShell>
