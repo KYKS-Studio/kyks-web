@@ -16,9 +16,7 @@ export const metadata: Metadata = {
 
 const link = "text-accent hover:underline";
 
-export default async function DikoiTermsPage({
-	params,
-}: { params: Promise<{ locale: Locale }> }) {
+export default async function DikoiTermsPage({ params }: { params: Promise<{ locale: Locale }> }) {
 	const { locale } = await params;
 	setRequestLocale(locale);
 	const base = locale === "fr" ? "" : `/${locale}`;
@@ -46,9 +44,9 @@ export default async function DikoiTermsPage({
 
 			<LegalSection heading="Le jeu">
 				<p>
-					Dikoi est un jeu de mots en français pour iPhone et Android. L'app et une partie des cartes
-					sont gratuites ; des packs de cartes supplémentaires et le Dikoi Pass sont proposés à
-					l'achat.
+					Dikoi est un jeu de mots en français pour iPhone et Android. L'app et une partie des
+					cartes sont gratuites ; des packs de cartes supplémentaires et le Dikoi Pass sont proposés
+					à l'achat.
 				</p>
 			</LegalSection>
 
@@ -72,7 +70,8 @@ export default async function DikoiTermsPage({
 					</li>
 					<li>
 						Tes achats sont liés à ton compte App Store ou Google Play : « Restaurer les achats »
-						(dans Profil et réglages) les récupère sur un nouveau téléphone utilisant le même compte.
+						(dans Profil et réglages) les récupère sur un nouveau téléphone utilisant le même
+						compte.
 					</li>
 				</ul>
 			</LegalSection>
@@ -87,18 +86,18 @@ export default async function DikoiTermsPage({
 			<LegalSection heading="Propriété">
 				<p>
 					Les cartes, textes, dessins, sons et le logiciel Dikoi nous appartiennent ou nous sont
-					concédés. Les titres de films, de séries et de chansons cités restent la propriété de leurs
-					auteurs ; ils sont utilisés comme références culturelles, sans lien avec leurs ayants
-					droit. Tu peux jouer avec tes amis et partager tes scores ; tu ne peux pas copier ou
-					revendre le contenu du jeu.
+					concédés. Les titres de films, de séries et de chansons cités restent la propriété de
+					leurs auteurs ; ils sont utilisés comme références culturelles, sans lien avec leurs
+					ayants droit. Tu peux jouer avec tes amis et partager tes scores ; tu ne peux pas copier
+					ou revendre le contenu du jeu.
 				</p>
 			</LegalSection>
 
 			<LegalSection heading="Responsabilité">
 				<p>
 					Nous faisons de notre mieux pour que Dikoi fonctionne bien, mais nous ne garantissons pas
-					l'absence d'erreurs, ni que la reconnaissance vocale de ton téléphone comprenne toujours ta
-					lecture (le clavier reste disponible). Joue de manière responsable, en particulier en
+					l'absence d'erreurs, ni que la reconnaissance vocale de ton téléphone comprenne toujours
+					ta lecture (le clavier reste disponible). Joue de manière responsable, en particulier en
 					soirée.
 				</p>
 			</LegalSection>
@@ -118,8 +117,8 @@ export default async function DikoiTermsPage({
 					Ces conditions sont soumises au droit français. En cas de litige, écris-nous d'abord à{" "}
 					<a className={link} href={`mailto:${CONTACT_EMAIL}`}>
 						{CONTACT_EMAIL}
-					</a>
-					{" "}: une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux
+					</a>{" "}
+					: une solution amiable sera recherchée avant toute action ; à défaut, les tribunaux
 					compétents seront ceux du ressort de Paris, sous réserve des dispositions impératives
 					applicables aux consommateurs.
 				</p>
