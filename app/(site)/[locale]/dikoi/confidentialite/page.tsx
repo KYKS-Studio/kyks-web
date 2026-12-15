@@ -71,12 +71,12 @@ export default async function DikoiPrivacyPage({
 			<LegalSection heading="Les packs exclusifs">
 				<p>
 					Pour afficher les packs exclusifs, l'app télécharge leur liste depuis nos serveurs,
-					hébergés par Google Firebase (Google Ireland Ltd, région Europe). Pour recevoir les
-					cartes d'un pack payant, l'app envoie le nom du pack et l'identifiant anonyme des
-					achats ; le serveur vérifie auprès de RevenueCat que tu y as droit, puis répond. Rien
-					n'est gardé : ni l'identifiant, ni le contenu de la demande. Seuls les journaux
-					techniques de Google (adresse IP, heure, réponse) sont conservés, 30 jours au plus, pour
-					la sécurité du service. Base légale : l'exécution du contrat.
+					hébergés par Google Firebase (Google Ireland Ltd, région Europe). Pour recevoir les cartes
+					d'un pack payant, l'app envoie le nom du pack et l'identifiant anonyme des achats ; le
+					serveur vérifie auprès de RevenueCat que tu y as droit, puis répond. Rien n'est gardé : ni
+					l'identifiant, ni le contenu de la demande. Seuls les journaux techniques de Google
+					(adresse IP, heure, réponse) sont conservés, 30 jours au plus, pour la sécurité du
+					service. Base légale : l'exécution du contrat.
 				</p>
 			</LegalSection>
 
