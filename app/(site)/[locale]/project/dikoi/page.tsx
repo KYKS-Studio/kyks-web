@@ -18,14 +18,21 @@ const nunito = Nunito({
 	display: "swap",
 });
 
+const APP_STORE_ID = "6847160818";
+const APP_STORE_URL = `https://apps.apple.com/fr/app/id${APP_STORE_ID}`;
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.kyks.games.dikoi";
+
 // Dikoi n'existe qu'en français : la page reste en français pour les deux langues du site.
-// À la sortie : ajouter les liens App Store et Google Play aux badges (`href`), retirer `soon`.
 export const metadata: Metadata = {
 	title: "Dikoi — Lis vite, entends la phrase",
 	description:
 		"Dikoi, le jeu de mots qui se lit à voix haute, seul ou en soirée sur un seul téléphone. Un projet KYKS.",
 	robots: { index: false, follow: false, noarchive: true, nosnippet: true },
 	alternates: { canonical: null },
+	itunes: {
+		appId: APP_STORE_ID,
+		appArgument: "https://kyks.io/project/dikoi",
+	},
 };
 
 type Storyboard = {
@@ -116,8 +123,6 @@ const TEXT = INK;
 const MUTED = INK_SOFT;
 const DIVIDER = CREAM_LINE;
 const SURFACE = "#FFFFFF";
-const SURFACE_ALT = "#FFFBF4";
-const PINK = CORAL;
 const LIME = CORAL;
 const PILLAR_ACCENTS = [CORAL, SUN, LAGOON];
 const STORY_ACCENTS = [CORAL, CORAL, LAGOON, SUN, CORAL];
@@ -167,68 +172,37 @@ function StoreBadge({
 	kind,
 	overline,
 	label,
-	soon,
 	href,
-}: {
-	kind: "apple" | "play";
-	overline: string;
-	label: string;
-	/** Pastille « Bientôt » — attendue quand le badge n'a pas de `href`. */
-	soon?: string;
-	/** Fourni quand le store est ouvert : le badge devient un lien. */
-	href?: string;
-}) {
-	const logo = kind === "apple" ? <AppleLogo size={28} /> : <GooglePlayLogo size={28} />;
-
-	if (href) {
-		return (
-			<a
-				href={href}
-				target="_blank"
-				rel="noreferrer noopener"
-				className="inline-flex flex-1 items-center gap-3 rounded-2xl px-5 py-3 transition-transform hover:-translate-y-0.5"
-				style={{ background: TEXT, color: BG_TOP }}
-				aria-label={`${overline} ${label}`}
-			>
-				{logo}
-				<span className="flex flex-col leading-tight">
-					<span
-						className="text-[10px] font-semibold uppercase tracking-[0.16em]"
-						style={{ color: `${BG_TOP}CC` }}
-					>
-						{overline}
-					</span>
-					<span className="text-xl font-extrabold tracking-[-0.01em]">{label}</span>
-				</span>
-			</a>
-		);
-	}
-
+}: { kind: "apple" | "play"; overline: string; label: string; href: string }) {
 	return (
-		<div
-			className="relative inline-flex flex-1 cursor-not-allowed items-center gap-3 rounded-2xl border px-5 py-3"
-			style={{ borderColor: DIVIDER, background: SURFACE_ALT, color: MUTED, opacity: 0.75 }}
-			aria-disabled="true"
-			aria-label={`${label} — ${soon}`}
+		<a
+			href={href}
+			target="_blank"
+			rel="noreferrer noopener"
+			className="inline-flex flex-1 items-center gap-3 rounded-2xl px-4 py-3 transition-transform hover:-translate-y-0.5"
+			style={{ background: TEXT, color: BG_TOP }}
+			aria-label={`${overline} ${label}`}
 		>
-			{logo}
+			{kind === "apple" ? <AppleLogo size={28} /> : <GooglePlayLogo size={28} />}
 			<span className="flex flex-col leading-tight">
 				<span
 					className="text-[10px] font-semibold uppercase tracking-[0.16em]"
-					style={{ color: MUTED }}
+					style={{ color: `${BG_TOP}CC` }}
 				>
 					{overline}
 				</span>
-				<span className="text-xl font-extrabold tracking-[-0.01em]" style={{ color: TEXT }}>
-					{label}
-				</span>
+				<span className="text-xl font-extrabold tracking-[-0.01em]">{label}</span>
 			</span>
-			<span
-				className="absolute -top-2 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.16em]"
-				style={{ background: PINK, color: BG_TOP }}
-			>
-				{soon}
-			</span>
+		</a>
+	);
+}
+
+/** Les deux boutons de téléchargement, en haut de page et dans le bloc « Télécharger ». */
+function StoreBadges({ className }: { className: string }) {
+	return (
+		<div className={`flex flex-col gap-3 ${className}`}>
+			<StoreBadge kind="apple" overline="Télécharger sur" label="App Store" href={APP_STORE_URL} />
+			<StoreBadge kind="play" overline="Disponible sur" label="Google Play" href={PLAY_STORE_URL} />
 		</div>
 	);
 }
@@ -299,6 +273,7 @@ export default async function DikoiProjectPage({
 						>
 							Le jeu de mots qui se lit à voix haute, seul ou en soirée, sur un seul téléphone.
 						</p>
+						<StoreBadges className="mt-8 max-w-md sm:flex-row" />
 					</div>
 					<Image
 						src="/dikoi/app-icon.png"
@@ -455,7 +430,7 @@ export default async function DikoiProjectPage({
 							style={{ background: SUN, color: INK }}
 						>
 							<span className="inline-block h-2 w-2 rounded-full" style={{ background: INK }} />
-							Bientôt sur iPhone et Android
+							Disponible sur iPhone et Android
 						</div>
 						<h2
 							className="mt-6 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.98] tracking-[-0.01em]"
@@ -467,9 +442,9 @@ export default async function DikoiProjectPage({
 							className="mt-6 max-w-xl text-base leading-relaxed md:text-lg"
 							style={{ color: MUTED }}
 						>
-							Dikoi arrive sur l'App Store et Google Play, en français. Le jeu est gratuit ; les
-							packs Ciné et séries, Chansons et Après minuit, et le Dikoi Pass qui les réunit, sont
-							en option.
+							Dikoi est disponible sur l'App Store et Google Play, en français. Le jeu est gratuit ;
+							les packs Ciné et séries, Chansons et Après minuit, et le Dikoi Pass qui les réunit,
+							sont en option.
 						</p>
 					</div>
 
@@ -521,17 +496,14 @@ export default async function DikoiProjectPage({
 								className="mt-4 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.02] tracking-[-0.01em]"
 								style={{ fontFamily: DISPLAY }}
 							>
-								Bientôt dans ta poche.
+								Mets-le dans ta poche.
 							</h2>
 							<p className="mt-4 max-w-md text-base leading-relaxed" style={{ color: MUTED }}>
-								Sur iPhone et Android, en français.
+								Gratuit, sur iPhone et Android, en français.
 							</p>
 						</div>
 
-						<div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-stretch">
-							<StoreBadge kind="apple" overline="Bientôt sur" label="App Store" soon="Bientôt" />
-							<StoreBadge kind="play" overline="Bientôt sur" label="Google Play" soon="Bientôt" />
-						</div>
+						<StoreBadges className="sm:flex-row md:flex-col md:items-stretch" />
 					</div>
 				</div>
 
