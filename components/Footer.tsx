@@ -4,6 +4,7 @@ import { ManageConsentButton } from "./ManageConsentButton";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/kyks";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61592403042733";
+const INTERFECTOR_URL = "https://jeu-du-killer.fr/";
 
 function LinkedInIcon({ size = 16 }: { size?: number }) {
 	return (
@@ -47,6 +48,15 @@ export function Footer() {
 						KYKS
 					</span>
 					<span>{t("tagline")}</span>
+					<a
+						href={INTERFECTOR_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						hrefLang="fr"
+						className="underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-text)]"
+					>
+						{t("interfector")}
+					</a>
 				</div>
 				<div className="flex flex-col gap-3 md:items-end">
 					<div className="flex items-center gap-2">
