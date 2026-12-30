@@ -4,13 +4,18 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 const CONTACT_EMAIL = "hello@kyks.io";
-const LAST_UPDATED = "11 juillet 2026";
+const LAST_UPDATED = "30 décembre 2026";
 
+// À tenir à jour avec l'app (KYKS-Studio/clork-app) : l'écran d'accord avant la première photo,
+// Profil → Confidentialité, et la fiche « Confidentialité de l'app » d'App Store Connect.
 export const metadata: Metadata = {
 	title: "Confidentialité · Clork",
 	description: "Politique de confidentialité de l'application Clork (KYKS).",
 	robots: { index: false, follow: false },
 };
+
+const link = "text-accent hover:underline";
+const list = "flex list-disc flex-col gap-2 pl-5";
 
 export default async function ClorkPrivacyPage({
 	params,
@@ -21,14 +26,15 @@ export default async function ClorkPrivacyPage({
 	return (
 		<LegalShell
 			title="Politique de confidentialité"
-			subtitle="Comment Clork collecte, utilise et protège vos données personnelles."
+			subtitle="Ce que Clork fait de vos données, et ce qu'il n'en fait pas."
 			lastUpdated={LAST_UPDATED}
 		>
 			<p>
 				Clork est une application mobile éditée par <strong>KYKS</strong> qui transforme la photo
 				d'un planning papier en calendrier personnel. Cette page explique quelles données nous
 				traitons, pourquoi, et quels sont vos droits, conformément au Règlement général sur la
-				protection des données (RGPD).
+				protection des données (RGPD). Clork n'affiche aucune publicité, ne vend aucune donnée et ne
+				vous suit pas d'une application à l'autre.
 			</p>
 
 			<LegalSection heading="1. Responsable du traitement">
@@ -37,7 +43,7 @@ export default async function ClorkPrivacyPage({
 					unipersonnelle (SASU), immatriculée au Registre du commerce et des sociétés de Paris sous
 					le numéro 929 633 162, dont le siège social est situé au 14 rue Bausset, 75015 Paris. Pour
 					toute question relative à vos données, contactez-nous à{" "}
-					<a className="text-accent hover:underline" href={`mailto:${CONTACT_EMAIL}`}>
+					<a className={link} href={`mailto:${CONTACT_EMAIL}`}>
 						{CONTACT_EMAIL}
 					</a>
 					.
@@ -45,105 +51,159 @@ export default async function ClorkPrivacyPage({
 			</LegalSection>
 
 			<LegalSection heading="2. Données que nous traitons">
-				<ul className="flex list-disc flex-col gap-2 pl-5">
+				<ul className={list}>
 					<li>
-						<strong>Compte</strong> : adresse e-mail, prénom ou pseudonyme, mot de passe (stocké
-						sous forme chiffrée, jamais en clair).
+						<strong>Compte</strong> : adresse e-mail, prénom ou pseudonyme, mot de passe (haché,
+						jamais lisible). Clork s'essaie aussi sans compte : nous n'avons alors qu'un identifiant
+						au hasard.
 					</li>
 					<li>
-						<strong>Plannings</strong> : vos horaires de travail, pauses, congés et absences, saisis
-						ou extraits d'une photo.
+						<strong>Plannings</strong> : vos horaires de travail, pauses, congés et absences,
+						saisis, dictés, reçus d'un collègue ou de votre magasin, ou lus sur une photo.
 					</li>
 					<li>
-						<strong>Photos de planning</strong> que vous choisissez de scanner (voir la section 3).
+						<strong>Photos de planning</strong> que vous choisissez de faire lire (voir la section
+						3).
 					</li>
 					<li>
 						<strong>Préférences</strong> : thème, créneaux types, réglages de pause et de rappels.
 					</li>
 					<li>
-						<strong>Données techniques</strong> : jeton de notification (si vous activez les
-						rappels), identifiants techniques nécessaires au fonctionnement du service.
+						<strong>Abonnement</strong> : si vous ouvrez la page Premium, l'identifiant de votre
+						compte et l'état de vos achats. Vos coordonnées bancaires restent chez Apple, nous ne
+						les voyons jamais.
+					</li>
+					<li>
+						<strong>Données techniques</strong> : jeton de notification (si vous les activez), et
+						rapports d'erreur contenant l'écran, la version de l'application et le modèle du
+						téléphone. Nous en retirons les noms, horaires, e-mails et codes.
 					</li>
 				</ul>
 				<p>
-					Ces données sont traitées pour vous fournir le service (lecture des plannings, calendrier,
-					partage entre collègues, export vers votre calendrier), sur la base de l'exécution du
-					contrat de service et de votre consentement.
+					Ces données servent à vous fournir le service (exécution du contrat). La lecture des
+					photos par une intelligence artificielle et les notifications reposent sur votre
+					consentement ; les rapports d'erreur, sur notre intérêt légitime à réparer l'application.
 				</p>
 			</LegalSection>
 
-			<LegalSection heading="3. Photos de planning et données de tiers">
+			<LegalSection heading="3. Photos lues par une intelligence artificielle">
 				<p>
-					Une photo de planning de magasin contient généralement les horaires et les noms{" "}
-					<strong>d'autres personnes que vous</strong> (vos collègues). En scannant un planning,
-					vous en restez responsable et vous vous engagez à n'utiliser ces informations que dans le
-					cadre professionnel prévu (connaître vos horaires et ceux de votre équipe).
+					Pour trouver vos horaires, Clork envoie la photo à <strong>Anthropic</strong>, une
+					entreprise d'intelligence artificielle américaine.{" "}
+					<strong>Aucune photo ne part sans votre accord</strong>, demandé dans l'application avant
+					la première. Vous pouvez le retirer à tout moment dans{" "}
+					<strong>Profil → Confidentialité</strong> : vous continuez alors à dicter vos horaires ou
+					à les remplir à la main.
 				</p>
+				<ul className={list}>
+					<li>
+						<strong>Chez Clork</strong>, la photo n'est jamais enregistrée sur notre serveur, et
+						l'application efface sa copie du téléphone après la lecture. L'original reste dans vos
+						photos si vous l'y avez choisi. Nous gardons ce qui a été lu : les horaires, et les noms
+						affichés sur le planning.
+					</li>
+					<li>
+						<strong>Chez Anthropic</strong>, la photo et la réponse sont supprimées sous 30 jours.
+						Elles peuvent être gardées jusqu'à deux ans si leurs contrôles y repèrent un usage
+						abusif. Elles ne servent pas à entraîner leurs modèles.
+					</li>
+				</ul>
 				<p>
-					La photo est envoyée de façon sécurisée à notre service d'extraction, puis{" "}
-					<strong>supprimée automatiquement dès que la lecture des horaires est terminée</strong>.
-					Elle n'est jamais rendue publique, ni utilisée à des fins publicitaires ou de revente.
+					Un planning de magasin contient généralement les horaires et les noms{" "}
+					<strong>d'autres personnes que vous</strong>. N'utilisez ces informations que pour ce à
+					quoi elles servent : connaître vos horaires et ceux de votre équipe. Si votre nom apparaît
+					dans Clork et que vous souhaitez qu'il en soit retiré, écrivez-nous.
 				</p>
 			</LegalSection>
 
-			<LegalSection heading="4. Hébergement et sous-traitants">
-				<p>Nous faisons appel à des prestataires techniques strictement nécessaires :</p>
-				<ul className="flex list-disc flex-col gap-2 pl-5">
+			<LegalSection heading="4. Dictée, calendrier et widgets">
+				<ul className={list}>
 					<li>
-						<strong>Supabase</strong> — hébergement de la base de données, de l'authentification et
-						des fichiers (région Union européenne).
+						<strong>Dictée</strong> : la voix est transformée en texte par Apple, sur le téléphone
+						quand il le permet, sinon sur les serveurs d'Apple. Clork ne garde pas le son.
 					</li>
 					<li>
-						<strong>Anthropic (Claude)</strong> — lecture des plannings par intelligence
-						artificielle. Ce traitement implique un{" "}
-						<strong>transfert de la photo vers les États-Unis</strong>, encadré par les clauses
-						contractuelles types de la Commission européenne. Les données ne sont pas utilisées pour
-						entraîner les modèles.
+						<strong>Calendrier</strong> : si vous exportez une semaine, Clork ajoute vos horaires au
+						calendrier de votre téléphone. Rien de ce calendrier ne nous est envoyé.
 					</li>
 					<li>
-						<strong>Apple / Expo</strong> — acheminement des notifications, si vous les activez.
+						<strong>Widgets et rappels</strong> : ils fonctionnent sur votre téléphone, à partir de
+						vos horaires.
 					</li>
 				</ul>
 			</LegalSection>
 
-			<LegalSection heading="5. Durée de conservation">
-				<p>
-					Vos plannings et données de compte sont conservés tant que votre compte est actif. Les
-					photos scannées sont supprimées immédiatement après leur lecture. En cas de suppression du
-					compte, l'ensemble de vos données (plannings, scans, partages) est effacé.
-				</p>
-			</LegalSection>
-
-			<LegalSection heading="6. Sécurité">
-				<p>
-					Les échanges sont chiffrés (HTTPS). L'accès aux données est cloisonné par utilisateur au
-					niveau de la base (row level security), de sorte que vous ne pouvez accéder qu'à vos
-					propres données et à celles explicitement partagées avec vous.
-				</p>
-			</LegalSection>
-
-			<LegalSection heading="7. Vos droits">
-				<p>Conformément au RGPD, vous disposez des droits suivants :</p>
-				<ul className="flex list-disc flex-col gap-2 pl-5">
-					<li>Accès, rectification et effacement de vos données.</li>
+			<LegalSection heading="5. Qui nous aide à faire marcher Clork">
+				<p>Nous ne faisons appel qu'aux prestataires nécessaires :</p>
+				<ul className={list}>
 					<li>
-						Suppression de votre compte et de toutes vos données directement depuis l'application
-						(Profil → Compte → Supprimer mon compte).
+						<strong>Railway</strong> (États-Unis) : hébergement du serveur, de la base de données et
+						des comptes.
 					</li>
-					<li>Portabilité, limitation et opposition au traitement.</li>
+					<li>
+						<strong>Anthropic</strong> (États-Unis) : lecture des photos, avec votre accord.
+					</li>
+					<li>
+						<strong>Brevo</strong> (France) : envoi des e-mails, comme le code de confirmation.
+					</li>
+					<li>
+						<strong>Sentry</strong> (États-Unis, données gardées dans l'Union européenne) : rapports
+						d'erreur.
+					</li>
+					<li>
+						<strong>RevenueCat</strong> (États-Unis) : suivi des abonnements, seulement si vous
+						ouvrez la page Premium.
+					</li>
+					<li>
+						<strong>Apple</strong> et <strong>Expo</strong> (États-Unis) : paiement des abonnements
+						et envoi des notifications.
+					</li>
+				</ul>
+				<p>
+					Les transferts vers les États-Unis sont encadrés par les clauses contractuelles types de
+					la Commission européenne (article 46 du RGPD) ou par le cadre de protection des données
+					entre l'Union européenne et les États-Unis.
+				</p>
+			</LegalSection>
+
+			<LegalSection heading="6. Durée de conservation">
+				<ul className={list}>
+					<li>Vos horaires et votre compte : tant que votre compte existe.</li>
+					<li>
+						Compte supprimé, ou « Quitter sans compte » : horaires, lectures et partages sont
+						effacés de notre base aussitôt.
+					</li>
+					<li>Les factures des abonnements sont conservées par Apple selon ses propres règles.</li>
+				</ul>
+			</LegalSection>
+
+			<LegalSection heading="7. Sécurité">
+				<p>
+					Les échanges sont chiffrés (HTTPS). La base de données cloisonne chaque compte : vous
+					n'accédez qu'à vos données et à celles qu'on a choisi de partager avec vous.
+				</p>
+			</LegalSection>
+
+			<LegalSection heading="8. Vos droits">
+				<ul className={list}>
+					<li>Accès, rectification, effacement et portabilité de vos données.</li>
+					<li>Limitation du traitement et opposition.</li>
+					<li>
+						Retrait de votre accord pour la lecture des photos : Profil → Confidentialité → Lecture
+						des photos.
+					</li>
+					<li>
+						Suppression de votre compte et de toutes vos données : Profil → Compte → Supprimer mon
+						compte. Sans compte : Profil → Quitter sans compte.
+					</li>
 				</ul>
 				<p>
 					Pour exercer ces droits, écrivez-nous à{" "}
-					<a className="text-accent hover:underline" href={`mailto:${CONTACT_EMAIL}`}>
+					<a className={link} href={`mailto:${CONTACT_EMAIL}`}>
 						{CONTACT_EMAIL}
 					</a>
 					. Vous pouvez également introduire une réclamation auprès de la CNIL (
-					<a
-						className="text-accent hover:underline"
-						href="https://www.cnil.fr"
-						rel="noreferrer"
-						target="_blank"
-					>
+					<a className={link} href="https://www.cnil.fr" rel="noreferrer" target="_blank">
 						cnil.fr
 					</a>
 					).
