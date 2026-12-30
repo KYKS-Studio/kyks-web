@@ -52,16 +52,16 @@ export default async function ClorkSupportPage({
 			<LegalSection heading="Questions fréquentes">
 				<div className="flex flex-col gap-6">
 					<Question title="Comment ajouter mon planning ?">
-						Touchez <strong>Ajouter</strong>, puis <strong>Prendre en photo</strong>. Prenez toute
-						la feuille, bien à plat et sans reflet, puis touchez votre ligne. Clork montre ce qu'il
-						a lu : vérifiez, et validez. La fois d'après, il retrouve votre nom tout seul.
+						Touchez le bouton <strong>+</strong>, puis <strong>Prendre en photo</strong>. Prenez
+						toute la feuille, bien à plat et sans reflet, puis touchez votre ligne. Clork montre ce
+						qu'il a lu : vérifiez, et validez. La fois d'après, il retrouve votre nom tout seul.
 					</Question>
 					<Question title="Clork a mal lu mes horaires">
 						Touchez l'heure à corriger avant de valider, ou plus tard dans votre semaine. Si toute
 						la feuille est mal lue, reprenez la photo de plus près, avec plus de lumière.
 					</Question>
 					<Question title="Je n'ai pas le planning sous la main">
-						Touchez <strong>Ajouter</strong> : vous pouvez dicter vos horaires, les remplir à la
+						Touchez le bouton <strong>+</strong> : vous pouvez dicter vos horaires, les remplir à la
 						main, ou entrer le code reçu d'un collègue.
 					</Question>
 					<Question title="Je ne veux pas envoyer mes photos à une IA">
