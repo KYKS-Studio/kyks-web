@@ -41,7 +41,7 @@ export default async function InterfectorPrivacyPage({
 					? "How Interfector collects, uses and protects your personal data."
 					: "Comment Interfector collecte, utilise et protège vos données personnelles."
 			}
-			lastUpdated={isEn ? "August 28, 2026" : "28 août 2026"}
+			lastUpdated={isEn ? "January 2, 2027" : "2 janvier 2027"}
 			lastUpdatedLabel={isEn ? "Last updated" : "Dernière mise à jour"}
 		>
 			{isEn ? (
@@ -105,12 +105,24 @@ export default async function InterfectorPrivacyPage({
 								<strong>Technical data</strong>: a notification token (if you enable notifications)
 								and technical identifiers required for the service to work.
 							</li>
+							<li>
+								<strong>Crash reports</strong>: if the app crashes, we receive a report (device
+								model, system and app version, date, technical details of the error, installation
+								identifier). It is not linked to your account.
+							</li>
+							<li>
+								<strong>Connection diagnostic</strong>: only when the app cannot reach our database,
+								the type of blockage, the system (Android or iOS), the app version, the first
+								characters of your technical identifier and, on Android, whether a VPN or a private
+								DNS is active (yes or no). We collect neither their name nor the sites you visit.
+							</li>
 						</ul>
 						<p>
 							This data is processed to provide the service (creating and joining games, secretly
 							dealing targets and missions, keeping the feed and the leaderboard), on the basis of
 							the performance of the service contract and, for the photo and notifications, of your
-							consent.
+							consent. Crash reports and the connection diagnostic rely on our legitimate interest
+							in finding and fixing failures.
 						</p>
 					</>
 				) : (
@@ -138,12 +150,26 @@ export default async function InterfectorPrivacyPage({
 								<strong>Données techniques</strong> : jeton de notification (si vous activez les
 								notifications) et identifiants techniques nécessaires au fonctionnement du service.
 							</li>
+							<li>
+								<strong>Rapports de plantage</strong> : si l'application plante, nous recevons un
+								rapport (modèle de l'appareil, version du système et de l'application, date, détail
+								technique de l'erreur, identifiant d'installation). Il n'est pas relié à votre
+								compte.
+							</li>
+							<li>
+								<strong>Diagnostic de connexion</strong> : seulement quand l'application n'arrive
+								pas à joindre notre base de données, le type de blocage, le système (Android ou
+								iOS), la version de l'application, les premiers caractères de votre identifiant
+								technique et, sur Android, si un VPN ou un DNS privé est actif (oui ou non). Nous ne
+								relevons ni leur nom, ni les sites que vous consultez.
+							</li>
 						</ul>
 						<p>
 							Ces données sont traitées pour vous fournir le service (créer et rejoindre des
 							parties, distribuer secrètement cibles et missions, tenir le fil et le classement),
 							sur la base de l'exécution du contrat de service et, pour la photo et les
-							notifications, de votre consentement.
+							notifications, de votre consentement. Les rapports de plantage et le diagnostic de
+							connexion reposent sur notre intérêt légitime à repérer et corriger les pannes.
 						</p>
 					</>
 				)}
@@ -188,6 +214,12 @@ export default async function InterfectorPrivacyPage({
 								files, in the <strong>European Union</strong> region.
 							</li>
 							<li>
+								<strong>Google Firebase Crashlytics and Google Cloud Logging</strong> — crash
+								reports and connection diagnostic. Google may process them outside the European
+								Union, in particular in the <strong>United States</strong>, under the EU-U.S. Data
+								Privacy Framework, which it adheres to.
+							</li>
+							<li>
 								<strong>Apple / Google</strong> — processing of in-app purchases and, if you enable
 								them, delivery of notifications.
 							</li>
@@ -207,6 +239,12 @@ export default async function InterfectorPrivacyPage({
 							<li>
 								<strong>Google Firebase</strong> — hébergement de la base de données, de
 								l'authentification et des fichiers, en région <strong>Union européenne</strong>.
+							</li>
+							<li>
+								<strong>Google Firebase Crashlytics et Google Cloud Logging</strong> — rapports de
+								plantage et diagnostic de connexion. Google peut les traiter hors de l'Union
+								européenne, notamment aux <strong>États-Unis</strong>, dans le cadre de protection
+								des données UE-États-Unis (Data Privacy Framework), auquel il adhère.
 							</li>
 							<li>
 								<strong>Apple / Google</strong> — traitement des achats intégrés et, si vous les
@@ -235,7 +273,8 @@ export default async function InterfectorPrivacyPage({
 						<a className="text-accent hover:underline" href={`/${locale}/interfector/compte`}>
 							Account deletion
 						</a>{" "}
-						page).
+						page). Crash reports are kept for <strong>90 days</strong> and connection diagnostics
+						for <strong>30 days</strong>.
 					</p>
 				) : (
 					<p>
@@ -248,7 +287,8 @@ export default async function InterfectorPrivacyPage({
 						<a className="text-accent hover:underline" href={`/${locale}/interfector/compte`}>
 							Suppression de compte
 						</a>
-						).
+						). Les rapports de plantage sont conservés <strong>90 jours</strong> et les diagnostics
+						de connexion <strong>30 jours</strong>.
 					</p>
 				)}
 			</LegalSection>
