@@ -210,8 +210,11 @@ export default async function InterfectorPrivacyPage({
 						<p>We rely on strictly necessary technical providers:</p>
 						<ul className="flex list-disc flex-col gap-2 pl-5">
 							<li>
-								<strong>Google Firebase</strong> — hosting of the database, authentication and
-								files, in the <strong>European Union</strong> region.
+								<strong>Google Firebase</strong> — hosting of the database and files, in the{" "}
+								<strong>European Union</strong> region. The authentication service, which manages
+								your account identifier, is processed by Google in the{" "}
+								<strong>United States</strong>, under the EU-U.S. Data Privacy Framework, which it
+								adheres to.
 							</li>
 							<li>
 								<strong>Google Firebase Crashlytics and Google Cloud Logging</strong> — crash
@@ -237,8 +240,11 @@ export default async function InterfectorPrivacyPage({
 						<p>Nous faisons appel à des prestataires techniques strictement nécessaires :</p>
 						<ul className="flex list-disc flex-col gap-2 pl-5">
 							<li>
-								<strong>Google Firebase</strong> — hébergement de la base de données, de
-								l'authentification et des fichiers, en région <strong>Union européenne</strong>.
+								<strong>Google Firebase</strong> — hébergement de la base de données et des
+								fichiers, en région <strong>Union européenne</strong>. Le service
+								d'authentification, qui gère l'identifiant de votre compte, est traité par Google
+								aux <strong>États-Unis</strong>, dans le cadre de protection des données
+								UE-États-Unis (Data Privacy Framework), auquel il adhère.
 							</li>
 							<li>
 								<strong>Google Firebase Crashlytics et Google Cloud Logging</strong> — rapports de
